@@ -1,0 +1,195 @@
+<!-- HEAD AND META TAGS -->
+{% extends 'master.html' %}
+{% block head %}
+    {{ super() }}
+{% endblock %}
+
+{% block title %} Home {% endblock %}
+
+<!-- NAV SECTION -->
+{% block nav %}
+    {% include 'components/nav-bar.html' %}
+{% endblock %}
+
+
+<!-- MAIN SECTION -->
+{% block main %}
+<section class="home-background-panel" id="home">
+    <h1 class="main-name">Modern Kitchen <br>& Daily Essentials</h1>
+    <p class="main-name1">Toughtfully designed goals for <br> every living.builts best</p>
+
+    <div class="btncontainer">
+    <button class="btn" type="button"><a class="explore-products-link" href="{{ url_for('landing.contacts') }}"></a>Contacts</button>
+    <button class="btn1" type="button"><a class="products-link" href="{{ url_for('landing.products') }}#products">Explore products</a></button>
+    </div>
+</section>
+<h1 class="product-heading-text">Browse Categories</h1>
+<section class="product-link ">
+    <div class="link-box">
+        <div>
+            <img src="{{ url_for('static', filename='images/products-img/choppingBoard.jpg') }}" alt="Chopping Board">
+         </div>
+        <p class="choppingBoard-para-text">Chopping Board</p>
+        <a class="products-link" href="{{ url_for('landing.products') }}">Explore Products <i class="fa-solid fa-right-long"></i></a>
+    </div>
+
+
+    <div class="link-box">
+        <div>
+            <img src="{{ url_for('static', filename='images/products-img/glass.jpg') }}" alt="Chopping Board">
+         </div>
+        <p class="choppingBoard-para-text">Glass</p>
+        <a class="products-link" href="{{ url_for('landing.products') }}">Explore Products <i class="fa-solid fa-right-long"></i></a>
+    </div>
+
+
+    <div class="link-box">
+        <div>
+            <img src="{{ url_for('static', filename='images/products-img/spoon.jpg') }}" alt="Chopping Board">
+         </div>
+        <p class="choppingBoard-para-text">Spoon</p>
+        <a class="products-link" href="{{ url_for('landing.products') }}">Explore Products <i class="fa-solid fa-right-long"></i></a>
+    </div>
+
+
+    <div class="link-box">
+        <div>
+            <img src="{{ url_for('static', filename='images/products-img/know.jpg') }}" alt="Chopping Board">
+         </div>
+        <p class="choppingBoard-para-text">Knife</p>
+        <a class="products-link" href="{{ url_for('landing.products') }}">Explore Products <i class="fa-solid fa-right-long"></i></a>
+    </div>
+</section>
+
+<h1 class="product-heading-text">Featured Best Sellers</h1>
+<section class="products-aec-box">
+
+<!-- PRODUCTS SECTIONS -->
+    <div class="product-sec-link-box">
+        <div>
+            <img src="{{ url_for('static', filename='images/products-img/box4.jpg') }}" alt="Chopping Board">
+        </div>
+        <p class="product-para-text">storage</p>
+        <p class="product-price-text">RS:5000</p>
+        <p class="p"><i class="fa-solid fa-star"></i>  <i class="fa-solid fa-star"></i>  <i class="fa-solid fa-star"></i>  <i class="fa-solid fa-star"></i>(19)</p>
+        <button class="btns" type="button" ><a class="products-link" href="{{ url_for('landing.products') }}">Explore Products</a></button>
+    </div>
+
+
+    <div class="product-sec-link-box">
+        <div>
+            <img src="{{ url_for('static', filename='images/products-img/machines 3.jpg') }}" alt="Chopping Board">
+        </div>
+        <p class="product-para-text">storage</p>
+        <p class="product-price-text">RS:5000</p>
+        <p class="p"><i class="fa-solid fa-star"></i>  <i class="fa-solid fa-star"></i>  <i class="fa-solid fa-star"></i>  <i class="fa-solid fa-star"></i>(19)</p>
+        <button class="btns" type="button" ><a class="products-link" href="{{ url_for('landing.products') }}">Explore Products</a></button>
+    </div>
+
+
+    <div class="product-sec-link-box">
+        <div>
+            <img src="{{ url_for('static', filename='images/products-img/pan-sets2.jpg') }}" alt="Chopping Board">
+        </div>
+        <p class="product-para-text">storage</p>
+        <p class="product-price-text">RS:5000</p>
+        <p class="p"><i class="fa-solid fa-star"></i>  <i class="fa-solid fa-star"></i>  <i class="fa-solid fa-star"></i>  <i class="fa-solid fa-star"></i>(19)</p>
+        <button class="btns" type="button" ><a class="products-link" href="{{ url_for('landing.products') }}">Explore Products</a></button>
+    </div>
+
+
+    <div class="product-sec-link-box">
+        <div>
+            <img src="{{ url_for('static', filename='images/products-img/pan1.jpg') }}" alt="Chopping Board">
+        </div>
+        <p class="product-para-text">storage</p>
+        <p class="product-price-text">RS:5000</p>
+        <p class="p"><i class="fa-solid fa-star"></i>  <i class="fa-solid fa-star"></i>  <i class="fa-solid fa-star"></i>  <i class="fa-solid fa-star"></i>(19)</p>
+        <button class="btns" type="button" ><a class="products-link" href="{{ url_for('landing.products') }}">Explore Products</a></button>
+    </div>
+</section>
+
+<!-- The /about route redirects here; keep this id in sync with the redirect's #about anchor. -->
+<section class="about-container" id="about" aria-labelledby="projects-title">
+    <h1 class="about-text" >About us</h1>
+    <p class="about-text-para">our story and craftsmanship.</p>
+
+    <div class="aboutcontainer">
+        <h2 class="innerBoxtext">Our story</h2>
+        <img src="{{ url_for('static', filename='images/background.jpg') }}" alt="broken image">
+        <h2 class="about-h2">Crafted for Everyday Life</h2>
+        <p class="about-para-text">Crafted for Everyday life with sustainable materials and artisan design,bringing warmth and functions into modern spaces.</p>
+        <div class="location-container">
+            <div class="location-logo">
+                <i class="fa-solid fa-location-dot"></i>
+            </div>
+
+            <div class="location-flex">
+                <p class="location-text">Location</p>
+                <p>125 Market St,suites A</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="contact-section-box" id="contacts">
+    <div class="contacts-heading">
+        <h1 class="contacts-text-section">Contact Us</h1>
+        <p class="contacts-text-section-para">How to reach us.</p>
+    </div>
+
+    <div class="contact-container1">
+        <h2 class="contact-form-title">Get in Touch</h2>
+        <form class="contact-form" action="https://elitexhubpoint@gmail.com" method="post">
+            <label for="full-name">Full Name</label>
+            <input id="full-name" name="fullName" type="text">
+
+            <label for="email-address">Email Address</label>
+            <input id="email-address" name="email" type="email">
+
+            <label for="inquiry-type">Inquiry Type</label>
+            <select id="inquiry-type" name="inquiryType">
+                <option value="" selected disabled></option>
+                <option value="product">Product Inquiry</option>
+                <option value="order">Order Support</option>
+                <option value="wholesale">Wholesale</option>
+                <option value="other">Other</option>
+            </select>
+
+            <label for="message">Message</label>
+            <textarea id="message" name="message" rows="4"></textarea>
+
+            <button class="send-message-button" type="submit">Send Message</button>
+        </form>
+
+        <div class="contact-details">
+            <a class="contact-detail-row" href="mailto:hello@yourbrand.com">
+                <span class="contact-detail-icon"><i class="fa-regular fa-envelope"></i></span>
+                <span>
+                    <span class="contact-detail-label">Email</span>
+                    <span class="contact-detail-value">elitexhubpoint@gmail.com</span>
+                </span>
+            </a>
+            <a class="contact-detail-row" href="tel:+13052348478">
+                <span class="contact-detail-icon"><i class="fa-solid fa-phone"></i></span>
+                <span>
+                    <span class="contact-detail-label">Phone</span>
+                    <span class="contact-detail-value">+977 9764081151</span>
+                </span>
+            </a>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+
+
+{% block footer %}
+    {% include 'components/footer.html' %}
+{% endblock %}
+
+
+
+
+
+

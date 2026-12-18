@@ -1,0 +1,56 @@
+
+<body>
+    <div class="nav-container">
+    <div class="nav-logo-container">
+        <img class="img" src="{{ url_for('static', filename='images/company-logo.png') }}" alt="Company Logo">
+
+        <h2 class="logoname">Elitexhub Trading</h2>
+    </div>
+
+    <div class="nav-link-container">
+        <a class="nav-link" href="{{ url_for('landing.home') }}#home">Home</a>
+        <a class="nav-link" href="{{ url_for('landing.products') }}">Products</a>
+        <a class="nav-link" href="{{ url_for('landing.home') }}#about">About</a>
+        <a class="nav-link" href="{{ url_for('landing.home') }}#contacts">Contacts</a>
+        <button class="hamburger-button" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="hamburger-menu">
+            <i class="fa-solid fa-bars" aria-hidden="true"></i>
+        </button>
+    </div>
+</div>
+<hr>
+<div class="hamburger-container" id="hamburger-menu">
+    <div class="hamburger">
+        <a class="hamburger-link" href="{{ url_for('landing.home') }}#home">Home</a>
+    </div>
+    <div class="hamburger">
+        <a class="hamburger-link" href="{{ url_for('landing.products') }}">Products</a>
+    </div>
+    <div class="hamburger">
+        <a class="hamburger-link" href="{{ url_for('landing.home') }}#about">about</a>
+    </div>
+    <div class="hamburger">
+        <a class="hamburger-link" href="{{ url_for('landing.home') }}#contacts">Contacts</a>
+    </div>
+</div>
+<script>
+    const hamburgerMenu = document.querySelector('.hamburger-container');
+    const hamburgerButton = document.querySelector('.hamburger-button');
+    const hamburgerIcon = hamburgerButton.querySelector('i');
+
+    hamburgerButton.addEventListener('click', () => {
+        const isOpen = hamburgerMenu.classList.toggle('is-open');
+        hamburgerButton.setAttribute('aria-expanded', String(isOpen));
+        hamburgerButton.setAttribute('aria-label', isOpen ? 'Close navigation menu' : 'Open navigation menu');
+        hamburgerIcon.className = isOpen ? 'fa-solid fa-xmark' : 'fa-solid fa-bars';
+    });
+
+    hamburgerMenu.querySelectorAll('a').forEach((link) => {
+        link.addEventListener('click', () => {
+            hamburgerMenu.classList.remove('is-open');
+            hamburgerButton.setAttribute('aria-expanded', 'false');
+            hamburgerButton.setAttribute('aria-label', 'Open navigation menu');
+            hamburgerIcon.className = 'fa-solid fa-bars';
+        });
+    });
+</script>
+</body>

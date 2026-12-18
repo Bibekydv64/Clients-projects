@@ -1,0 +1,61 @@
+{% extends 'master.html' %}
+
+{% block title %}Products{% endblock %}
+
+{% block nav %}
+    {% include 'components/nav-bar.html' %}
+{% endblock %}
+
+{% block main %}
+    <section class="product-parent-box" aria-labelledby="products-heading">
+        <h1 class="product-heading-text" id="products-heading">All Products</h1>
+
+        <form class="product-filters" method="get" action="{{ url_for('landing.products') }}">
+            <div class="product-filter-field">
+                <label class="product-search-label" for="product-search">Search products</label>
+                <input
+                    class="product-search-input"
+                    id="product-search"
+                    type="search"
+                    name="q"
+                    value="{{ search_query }}"
+                    placeholder="Search by product name or category"
+                >
+            </div>
+            <div class="product-filter-field">
+                <label class="product-category-label" for="product-category">Category</label>
+                <select class="product-category-select" id="product-category" name="category">
+                    <option value="">All categories</option>
+                    {% for category in categories %}
+                        <option value="{{ category }}" {% if selected_category|lower == category|lower %}selected{% endif %}>
+                            {{ category }}
+                        </option>
+                    {% endfor %}
+                </select>
+            </div>
+            <button class="product-filter-button" type="submit">Search</button>
+            {% if search_query or selected_category %}
+                <a class="product-filter-reset" href="{{ url_for('landing.products') }}">Clear filters</a>
+            {% endif %}
+        </form>
+
+        {% if products_datas %}
+        <div class="flex-box">
+            {% for data in products_datas %}
+                <article class="product-main-box">
+                    <div class="img-box">
+                        <img src="{{ url_for('static', filename=data.image) }}" alt="{{ data.product_name }}">
+                    </div>
+                    <h2 class="product_names">{{ data.product_name }}</h2>
+                    <p class="product_category">{{ data.category or 'Uncategorized' }}</p>
+                    <p class="product_prices">RS: {{ data.price }}</p>
+                    <p class="product_ratings"><i class="fa-solid fa-star"></i> <i class="fa-solid fa-star"></i> <i class="fa-solid fa-star"></i> <i class="fa-solid fa-star-half-stroke"></i> (19)</p>
+                    <button class="btns1" type="button">View details</button>
+                </article>
+            {% endfor %}
+        </div>
+        {% else %}
+            <p class="product-empty-state" role="status">No products match your search. Try another name or category.</p>
+        {% endif %}
+    </section>
+{% endblock %}

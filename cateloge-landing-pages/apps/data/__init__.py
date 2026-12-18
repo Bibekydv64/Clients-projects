@@ -1,0 +1,1 @@
+from data.products_data import product

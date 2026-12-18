@@ -1,0 +1,1 @@
+from routes.landing_routes import landing_bp
